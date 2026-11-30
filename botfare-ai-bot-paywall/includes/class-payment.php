@@ -25,8 +25,8 @@ final class Payment {
 	public static function header_value(): string {
 		foreach ( array( 'HTTP_PAYMENT_SIGNATURE', 'HTTP_X_PAYMENT' ) as $name ) {
 			if ( ! empty( $_SERVER[ $name ] ) ) {
-				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Base64 decoded and validated by X402::decode_payment().
-				return trim( (string) wp_unslash( $_SERVER[ $name ] ) );
+				// Base64 is untouched by sanitizing; X402::decode_payment() then validates the content.
+				return sanitize_text_field( wp_unslash( $_SERVER[ $name ] ) );
 			}
 		}
 		return '';

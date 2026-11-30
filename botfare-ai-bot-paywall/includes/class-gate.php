@@ -67,8 +67,7 @@ final class Gate {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Only matched against known tokens, never stored or printed.
-		$ua = substr( (string) wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ), 0, 512 );
+		$ua = substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ), 0, 512 );
 
 		if ( Cache_Compat::answer_self_test( $ua ) ) {
 			return;
@@ -219,8 +218,8 @@ final class Gate {
 		foreach ( array( 'signature', 'signature-input', 'signature-agent' ) as $name ) {
 			$key = 'HTTP_' . strtoupper( str_replace( '-', '_', $name ) );
 			if ( isset( $_SERVER[ $key ] ) ) {
-				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Signed bytes: sanitizing would change them. Parsed defensively and never printed.
-				$headers[ $name ] = substr( (string) wp_unslash( $_SERVER[ $key ] ), 0, 4096 );
+				// Valid signature headers hold no octets, tags or line breaks, so sanitizing keeps their signed bytes.
+				$headers[ $name ] = substr( sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ), 0, 4096 );
 			}
 		}
 		return $headers;
@@ -258,9 +257,16 @@ final class Gate {
 
 	/** The URI up to the query string. Not parse_url: it reads //a/b as host "a". */
 	private static function raw_path(): string {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Callers normalize or sanitize.
-		$uri = (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' );
-		return explode( '?', $uri, 2 )[0];
+		return explode( '?', self::request_uri(), 2 )[0];
+	}
+
+	/**
+	 * The request URI, sanitized as a URL. Not sanitize_text_field(): it deletes percent
+	 * octets, and /%70remium would then dodge a rule for /premium.
+	 */
+	private static function request_uri(): string {
+		$uri = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) );
+		return '' === $uri ? '/' : $uri;
 	}
 
 	/** Path as content rules see it: normalized, and relative to where WordPress is installed. */
@@ -281,8 +287,7 @@ final class Gate {
 
 	/** Canonical URL of the request, built on the site's own host rather than the Host header. */
 	public static function request_url(): string {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- esc_url_raw below.
-		$uri    = (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' );
+		$uri    = self::request_uri();
 		$parts  = (array) wp_parse_url( home_url() );
 		$origin = ( $parts['scheme'] ?? 'https' ) . '://' . ( $parts['host'] ?? '' ) . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
 		// The test token must not be echoed back in the challenge.

@@ -27,7 +27,7 @@ npm run test:e2e
 - `npm test`: unit tests on PHP 7.4 and 8.3, plus a translation check.
 - `npm run test:e2e`: real WordPress, simulated bots, a stand-in facilitator, and the official `@x402/fetch` client signing real payloads.
 - `npm run test:interop`: same flow against the real facilitator on a test network, with a throwaway unfunded wallet. Needs internet.
-- `npm run build:i18n`: compiles the pt_BR translation.
+- `npm run build:i18n`: compiles the pt_BR translation in `languages/`. It stays out of the plugin package: WordPress.org serves translations from translate.wordpress.org, and `languages/` is the source for importing them there.
 - `npm run build:zip`: packages committed code into `build/botfare-ai-bot-paywall.zip`.
 
 ### Paying the test URL yourself

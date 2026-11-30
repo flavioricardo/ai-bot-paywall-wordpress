@@ -68,7 +68,17 @@ final class Store {
 				KEY kind_status (kind,status)
 			) {$charset};"
 		);
-		update_option( 'botfare_db_version', self::DB_VERSION, false );
+		// Record the version only when both tables exist, so a failed creation is retried.
+		if ( self::table_exists( self::daily() ) && self::table_exists( self::payments() ) ) {
+			update_option( 'botfare_db_version', self::DB_VERSION, false );
+		}
+	}
+
+	private static function table_exists( string $table ): bool {
+		global $wpdb;
+		// Case-insensitive: MySQL may return the name lowercased (lower_case_table_names).
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Schema check, nothing to cache.
+		return 0 === strcasecmp( $table, (string) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) );
 	}
 
 	/**

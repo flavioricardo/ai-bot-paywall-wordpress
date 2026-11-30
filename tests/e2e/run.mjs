@@ -54,6 +54,20 @@ try {
 	const BODY = 'Secret article body';
 	const SINGLE = '/?p=' + seeded.id;
 
+	t.section('A fresh install contacts nobody');
+	let probe = await control('probe');
+	t.eq(probe.requests.length, 0, 'no download before the owner allows it');
+	t.ok(probe.cron_in > 23 * 3600, 'activation schedules nothing sooner than the daily job');
+	t.ok(Boolean(probe.db_version), 'tables created and version recorded');
+	await control('settings', { downloads: true, show_brl: true });
+	probe = await control('probe');
+	const urls = probe.requests.map((r) => r.url);
+	t.ok(urls.includes('https://openai.com/gptbot.json'), 'allowed: IP lists requested');
+	t.ok(urls.includes('https://chatgpt.com/.well-known/http-message-signatures-directory'), 'allowed: signing keys requested');
+	t.ok(urls.some((u) => u.startsWith('https://olinda.bcb.gov.br/')), 'allowed: PTAX requested when reais are shown');
+	t.ok(probe.requests.every((r) => /^Botfare\/\d/.test(r.ua)), 'every request uses the Botfare User-Agent, not the site URL');
+	await control('settings', { downloads: false, show_brl: false });
+
 	t.section('Monitor mode changes nothing');
 	await control('reset');
 	let res = await visit(POST);
@@ -471,6 +485,8 @@ try {
 		t.eq(p.status, 200, `${tab} tab loads`);
 		t.ok(!/Fatal error|Warning:|Notice:|Deprecated:/.test(p.html), `${tab} tab has no PHP errors`);
 	}
+	t.ok((await page('diagnostics')).html.includes('Allow downloads and update now'), 'diagnostics asks before downloading');
+	t.ok((await page('settings')).html.includes('name="downloads"'), 'settings has the downloads switch');
 
 	const nonce = (html, action) => {
 		const match = html.match(new RegExp(`name="action" value="${action}"`)) && html.match(/name="_wpnonce" value="([a-f0-9]+)"/);
@@ -565,6 +581,11 @@ try {
 	const translatedRules = (await page('rules')).html;
 	t.ok(translatedRules.includes('Salvar regras'), 'rules tab is translated');
 	await control('option', { e2e_locale: null });
+
+	t.section('Quiet under WP_DEBUG, activation included');
+	// Only the plugin's own files count: the test harness and the deliberate e2e fatal are not under review.
+	const entries = (await control('debuglog')).log.split(/^(?=\[)/m).filter((e) => e.includes('/plugins/botfare-ai-bot-paywall/') && !e.includes('e2e fatal'));
+	t.eq(entries.length, 0, `no notice, warning or error from Botfare${entries.length ? ':\n' + entries.slice(0, 3).join('') : ''}`);
 
 	t.section('Deactivate and uninstall leave nothing behind');
 	const gone = await control('uninstall');

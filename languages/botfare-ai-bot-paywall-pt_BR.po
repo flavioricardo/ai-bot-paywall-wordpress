@@ -423,3 +423,18 @@ msgstr "valor se cobrado"
 
 msgid "value of charged visits"
 msgstr "valor das visitas cobradas"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Download public verification data once a day: crawler IP lists and Web Bot Auth keys from OpenAI and Perplexity, and the PTAX rate from Banco Central when reais are used."
+msgstr "Baixar dados públicos de verificação uma vez por dia: listas de IP de robôs e chaves Web Bot Auth da OpenAI e da Perplexity, e a cotação PTAX do Banco Central quando houver valores em reais."
+
+msgid "Off until you allow it. Without these files, bots that publish IP lists or signing keys cannot be verified, and prices in reais are not charged."
+msgstr "Desligado até você autorizar. Sem esses arquivos, robôs que publicam listas de IP ou chaves de assinatura não podem ser verificados, e preços em reais não são cobrados."
+
+msgid "Downloads are off: Botfare fetches no lists, keys or rates until you allow it."
+msgstr "Downloads desligados: o Botfare não baixa listas, chaves nem cotações até você autorizar."
+
+msgid "Allow downloads and update now"
+msgstr "Autorizar downloads e atualizar agora"

@@ -125,6 +125,8 @@ final class Admin_Actions {
 		$settings['ack_ai']       = ! empty( self::field( 'ack_ai' ) );
 		$settings['show_brl']     = ! empty( self::field( 'show_brl' ) );
 		$settings['cache_bypass'] = ! empty( self::field( 'cache_bypass' ) );
+		$allowed_before           = ! empty( $settings['downloads'] );
+		$settings['downloads']    = ! empty( self::field( 'downloads' ) );
 		$settings['contact']      = substr( sanitize_text_field( (string) self::field( 'contact' ) ), 0, 200 );
 
 		$retention                  = absint( self::field( 'retention_days' ) );
@@ -165,8 +167,10 @@ final class Admin_Actions {
 		if ( $previous !== $settings['cache_bypass'] ) {
 			Cache_Compat::sync();
 		}
-		// Only the first time: after that the daily job keeps it current.
-		if ( null === Rates::usd_brl() ) {
+		if ( ! $allowed_before && $settings['downloads'] ) {
+			self::refresh_all();
+		} elseif ( null === Rates::usd_brl() ) {
+			// Only the first time: after that the daily job keeps it current.
 			Rates::refresh();
 		}
 		self::notice( 'success', __( 'Settings saved.', 'botfare-ai-bot-paywall' ) );
@@ -187,11 +191,21 @@ final class Admin_Actions {
 
 	public static function refresh_data(): void {
 		self::authorize( 'botfare_refresh_data' );
+		// Pressing the button is the owner's consent to the downloads it describes.
+		if ( ! Net::downloads_allowed() ) {
+			$settings              = Settings::get();
+			$settings['downloads'] = true;
+			Settings::save( $settings );
+		}
+		self::refresh_all();
+		self::notice( 'success', __( 'Verification data updated.', 'botfare-ai-bot-paywall' ) );
+		self::back( 'diagnostics' );
+	}
+
+	private static function refresh_all(): void {
 		Identity::refresh_ranges();
 		Identity::refresh_signature_keys();
 		Rates::refresh();
-		self::notice( 'success', __( 'Verification data updated.', 'botfare-ai-bot-paywall' ) );
-		self::back( 'diagnostics' );
 	}
 
 	public static function regenerate_token(): void {

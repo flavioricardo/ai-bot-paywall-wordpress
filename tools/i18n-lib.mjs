@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const plugin = path.join(root, 'botfare-ai-bot-paywall');
-export const poFile = path.join(plugin, 'languages', 'botfare-ai-bot-paywall-pt_BR.po');
-export const moFile = path.join(plugin, 'languages', 'botfare-ai-bot-paywall-pt_BR.mo');
+export const poFile = path.join(root, 'languages', 'botfare-ai-bot-paywall-pt_BR.po');
+export const moFile = path.join(root, 'languages', 'botfare-ai-bot-paywall-pt_BR.mo');
 
 function phpFiles(dir) {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

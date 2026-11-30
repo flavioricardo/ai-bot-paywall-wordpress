@@ -11,6 +11,22 @@ defined( 'ABSPATH' ) || exit;
 
 final class Net {
 
+	/**
+	 * Arguments for requests to other services. A User-Agent of our own, because the
+	 * WordPress default carries the site URL.
+	 *
+	 * @param array<string,mixed> $args Request arguments.
+	 * @return array<string,mixed>
+	 */
+	public static function http_args( array $args ): array {
+		return $args + array( 'user-agent' => 'Botfare/' . VERSION );
+	}
+
+	/** True once the owner has allowed downloads from the services listed in the readme. */
+	public static function downloads_allowed(): bool {
+		return ! empty( Settings::get()['downloads'] );
+	}
+
 	/** Client IP headers the owner may trust. Anything else is ignored. */
 	const CLIENT_IP_HEADERS = array(
 		'CF-Connecting-IP' => 'HTTP_CF_CONNECTING_IP',

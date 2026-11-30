@@ -21,13 +21,15 @@ final class Facilitator {
 	private static function post( string $path, array $body, int $timeout ): ?array {
 		$response = wp_remote_post(
 			self::url( $path ),
-			array(
-				'timeout'             => $timeout,
-				'redirection'         => 0,
-				'limit_response_size' => self::MAX_RESPONSE,
-				/** Lets a facilitator that needs authentication receive it. */
-				'headers'             => (array) apply_filters( 'botfare_facilitator_headers', array( 'Content-Type' => 'application/json' ), $path ),
-				'body'                => (string) wp_json_encode( $body ),
+			Net::http_args(
+				array(
+					'timeout'             => $timeout,
+					'redirection'         => 0,
+					'limit_response_size' => self::MAX_RESPONSE,
+					/** Lets a facilitator that needs authentication receive it. */
+					'headers'             => (array) apply_filters( 'botfare_facilitator_headers', array( 'Content-Type' => 'application/json' ), $path ),
+					'body'                => (string) wp_json_encode( $body ),
+				)
 			)
 		);
 		return self::decode( $response );
@@ -86,11 +88,13 @@ final class Facilitator {
 		$data   = self::decode(
 			wp_remote_get(
 				self::url( '/supported' ),
-				array(
-					'timeout'             => 10,
-					'redirection'         => 0,
-					'limit_response_size' => 1048576,
-					'headers'             => (array) apply_filters( 'botfare_facilitator_headers', array(), '/supported' ),
+				Net::http_args(
+					array(
+						'timeout'             => 10,
+						'redirection'         => 0,
+						'limit_response_size' => 1048576,
+						'headers'             => (array) apply_filters( 'botfare_facilitator_headers', array(), '/supported' ),
+					)
 				)
 			)
 		);

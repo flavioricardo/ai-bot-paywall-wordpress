@@ -155,6 +155,31 @@ add_action(
 					'rate'   => \Botfare\Rates::usd_brl(),
 				);
 				break;
+			case 'probe':
+				// Runs the downloads offline and reports what would have left the site.
+				$seen = array();
+				$trap = static function ( $pre, $args, $url ) use ( &$seen ) {
+					$seen[] = array(
+						'url' => $url,
+						'ua'  => $args['user-agent'] ?? '',
+					);
+					return new WP_Error( 'e2e_offline', 'offline' );
+				};
+				add_filter( 'pre_http_request', $trap, 10, 3 );
+				\Botfare\Identity::refresh_ranges();
+				\Botfare\Identity::refresh_signature_keys();
+				\Botfare\Rates::refresh();
+				remove_filter( 'pre_http_request', $trap, 10 );
+				$out = array(
+					'requests'   => $seen,
+					'cron_in'    => (int) wp_next_scheduled( 'botfare_daily_event' ) - time(),
+					'db_version' => get_option( 'botfare_db_version' ),
+				);
+				break;
+			case 'debuglog':
+				$file = WP_CONTENT_DIR . '/debug.log';
+				$out  = array( 'log' => file_exists( $file ) ? (string) file_get_contents( $file ) : '' );
+				break;
 			case 'facilitator':
 				$out = \Botfare\Facilitator::check( \Botfare\Settings::network() );
 				break;
