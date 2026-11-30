@@ -33,7 +33,7 @@ final class Rates {
 
 	/** Reads the latest PTAX sell rate. A failure keeps the last known rate. */
 	public static function refresh(): void {
-		if ( ! self::needed() ) {
+		if ( ! self::needed() || ! Net::downloads_allowed() ) {
 			return;
 		}
 
@@ -46,9 +46,11 @@ final class Rates {
 
 		$response = wp_remote_get(
 			$url,
-			array(
-				'timeout'             => 10,
-				'limit_response_size' => 65536,
+			Net::http_args(
+				array(
+					'timeout'             => 10,
+					'limit_response_size' => 65536,
+				)
 			)
 		);
 		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {

@@ -53,7 +53,7 @@ If the page fails, nobody is charged. If settlement fails, no content is deliver
 
 == External services ==
 
-Botfare contacts these services. Nothing about your human visitors is ever sent.
+Botfare contacts the services below, and nothing else. Activating the plugin contacts none of them: the downloads stay off until you allow them under Settings → Downloads, or with "Allow downloads and update now" under Diagnostics. Requests identify themselves as `Botfare/<version>`, without your site address. Nothing about your human visitors is ever sent.
 
 = x402 facilitator =
 
@@ -63,18 +63,18 @@ It receives the signed payment, your wallet address, the price and the page URL,
 
 = Published crawler IP lists =
 
-Public files downloaded once a day to verify crawlers. Nothing is sent besides the request itself.
+Public files downloaded once a day, after you allow downloads, to check that a visitor claiming to be one of these crawlers really comes from its operator. Nothing is sent besides the request itself.
 
 * OpenAI: `openai.com/gptbot.json`, `openai.com/searchbot.json`, `openai.com/chatgpt-user.json` ([terms](https://openai.com/policies/terms-of-use/), [privacy](https://openai.com/policies/privacy-policy/))
 * Perplexity: `www.perplexity.ai/perplexitybot.json`, `www.perplexity.ai/perplexity-user.json` ([terms](https://www.perplexity.ai/hub/legal/terms-of-service), [privacy](https://www.perplexity.ai/hub/legal/privacy-policy))
 
 = Web Bot Auth key directory =
 
-The public key file at `chatgpt.com/.well-known/http-message-signatures-directory`, downloaded once a day to verify signed agents ([terms](https://openai.com/policies/terms-of-use/), [privacy](https://openai.com/policies/privacy-policy/)). Keys are only ever fetched from hosts listed in the plugin, never from an address sent by a client.
+The public key file at `chatgpt.com/.well-known/http-message-signatures-directory`, downloaded once a day, after you allow downloads, to verify the signatures of agents that sign their requests. Nothing is sent besides the request itself ([terms](https://openai.com/policies/terms-of-use/), [privacy](https://openai.com/policies/privacy-policy/)). Keys are only ever fetched from hosts listed in the plugin, never from an address sent by a client.
 
 = Banco Central do Brasil =
 
-The public USD/BRL PTAX rate from `olinda.bcb.gov.br`, downloaded once a day and only if you show or set prices in reais ([open data portal](https://dadosabertos.bcb.gov.br/)).
+The official USD/BRL PTAX rate, used to show amounts in reais and to convert prices set in reais. Downloaded from `olinda.bcb.gov.br` once a day, only after you allow downloads and only if you show or set prices in reais. Nothing is sent besides the request itself, whose address carries the date range of the rates asked for. Service provided by Banco Central do Brasil ([terms of use and privacy policy](https://www.bcb.gov.br/acessoinformacao/politicaprivacidade)).
 
 == Privacy ==
 
@@ -82,10 +82,11 @@ Botfare stores daily counts per bot. It does not store IP addresses, User-Agent 
 
 == Installation ==
 
-1. Install and activate. Botfare starts in Monitor mode.
-2. Watch the Dashboard for a few days, and run the page cache test under Diagnostics.
-3. To charge, add your wallet's public address in Settings, say whether a proxy or CDN sits in front of the site, confirm the warning and switch to Active. Never paste a private key.
-4. Make a test payment from the Diagnostics tab.
+1. Install and activate. Botfare starts in Monitor mode and contacts no outside service.
+2. Allow downloads under Settings, so crawlers that publish IP lists or signing keys can be verified.
+3. Watch the Dashboard for a few days, and run the page cache test under Diagnostics.
+4. To charge, add your wallet's public address in Settings, say whether a proxy or CDN sits in front of the site, confirm the warning and switch to Active. Never paste a private key.
+5. Make a test payment from the Diagnostics tab.
 
 If your site is behind Cloudflare or another proxy, set the client IP header so verification sees the real address.
 
@@ -110,4 +111,4 @@ Tables, settings and cache rules are removed.
 == Changelog ==
 
 = 0.1.0 =
-* First version: bot ledger, identity checks, x402 v2 and v1 charging, content and bot rules, page cache integration and self-test, test payment, Brazilian Portuguese translation.
+* First version: bot ledger, identity checks, x402 v2 and v1 charging, content and bot rules, page cache integration and self-test, test payment, ready for translation on translate.wordpress.org.

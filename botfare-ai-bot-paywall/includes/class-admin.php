@@ -194,6 +194,12 @@ final class Admin {
 		$totals   = Store::funnel( $days );
 		$bots     = Store::bots( $days );
 
+		if ( ! Net::downloads_allowed() ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Downloads are off: Botfare fetches no lists, keys or rates until you allow it.', 'botfare-ai-bot-paywall' ) . '</p>';
+			self::action_button( 'botfare_refresh_data', __( 'Allow downloads and update now', 'botfare-ai-bot-paywall' ) );
+			echo '</div>';
+		}
+
 		if ( ! $active ) {
 			echo '<div class="notice notice-info inline"><p>';
 			printf(
@@ -493,6 +499,10 @@ final class Admin {
 		printf( '<label><input type="checkbox" name="cache_bypass" value="1"%s> %s</label>', checked( ! empty( $settings['cache_bypass'] ), true, false ), esc_html__( 'Send known bots past the page cache (WP Rocket and LiteSpeed Cache) so they can be counted and charged.', 'botfare-ai-bot-paywall' ) );
 		echo '<p class="description">' . esc_html__( 'Bots then reach PHP, which uses more server resources on sites with heavy crawling. Search engines stay cached.', 'botfare-ai-bot-paywall' ) . '</p></td></tr>';
 
+		echo '<tr><th>' . esc_html__( 'Downloads', 'botfare-ai-bot-paywall' ) . '</th><td>';
+		printf( '<label><input type="checkbox" name="downloads" value="1"%s> %s</label>', checked( ! empty( $settings['downloads'] ), true, false ), esc_html__( 'Download public verification data once a day: crawler IP lists and Web Bot Auth keys from OpenAI and Perplexity, and the PTAX rate from Banco Central when reais are used.', 'botfare-ai-bot-paywall' ) );
+		echo '<p class="description">' . esc_html__( 'Off until you allow it. Without these files, bots that publish IP lists or signing keys cannot be verified, and prices in reais are not charged.', 'botfare-ai-bot-paywall' ) . '</p></td></tr>';
+
 		echo '<tr><th>' . esc_html__( 'Reais', 'botfare-ai-bot-paywall' ) . '</th><td>';
 		printf( '<label><input type="checkbox" name="show_brl" value="1"%s> %s</label>', checked( ! empty( $settings['show_brl'] ), true, false ), esc_html__( 'Also show amounts in reais, using the Banco Central PTAX rate.', 'botfare-ai-bot-paywall' ) );
 		echo '</td></tr>';
@@ -589,7 +599,12 @@ final class Admin {
 			echo '<li class="botfare-bad">' . esc_html__( 'PTAX rate not available yet. Prices in reais are not charged until it is.', 'botfare-ai-bot-paywall' ) . '</li>';
 		}
 		echo '</ul>';
-		self::action_button( 'botfare_refresh_data', __( 'Update now', 'botfare-ai-bot-paywall' ) );
+		if ( Net::downloads_allowed() ) {
+			self::action_button( 'botfare_refresh_data', __( 'Update now', 'botfare-ai-bot-paywall' ) );
+		} else {
+			echo '<p class="botfare-bad">' . esc_html__( 'Downloads are off: Botfare fetches no lists, keys or rates until you allow it.', 'botfare-ai-bot-paywall' ) . '</p>';
+			self::action_button( 'botfare_refresh_data', __( 'Allow downloads and update now', 'botfare-ai-bot-paywall' ) );
+		}
 		echo '</div>';
 	}
 }

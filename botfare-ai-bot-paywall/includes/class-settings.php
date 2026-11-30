@@ -41,6 +41,7 @@ final class Settings {
 			'show_brl'         => 0 === strpos( (string) get_locale(), 'pt' ),
 			'retention_days'   => 395,
 			'cache_bypass'     => true,
+			'downloads'        => false,
 			'test_token'       => '',
 		);
 	}

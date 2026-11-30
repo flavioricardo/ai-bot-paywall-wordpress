@@ -168,6 +168,9 @@ final class Identity {
 
 	/** Downloads published IP lists. A failed download keeps the last good list. */
 	public static function refresh_ranges(): void {
+		if ( ! Net::downloads_allowed() ) {
+			return;
+		}
 		$ranges = get_option( self::RANGES_OPTION, array() );
 		$ranges = is_array( $ranges ) ? $ranges : array();
 
@@ -198,9 +201,11 @@ final class Identity {
 	private static function fetch_prefixes( string $url ): ?array {
 		$response = wp_remote_get(
 			$url,
-			array(
-				'timeout'             => 10,
-				'limit_response_size' => 1048576,
+			Net::http_args(
+				array(
+					'timeout'             => 10,
+					'limit_response_size' => 1048576,
+				)
 			)
 		);
 		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
@@ -223,6 +228,9 @@ final class Identity {
 
 	/** Downloads Web Bot Auth key directories, only for hosts in the catalog. */
 	public static function refresh_signature_keys(): void {
+		if ( ! Net::downloads_allowed() ) {
+			return;
+		}
 		$stored = get_option( self::KEYS_OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
 
@@ -230,10 +238,12 @@ final class Identity {
 			foreach ( (array) ( $bot['wba'] ?? array() ) as $host ) {
 				$response = wp_remote_get(
 					'https://' . $host . '/.well-known/http-message-signatures-directory',
-					array(
-						'timeout'             => 10,
-						'redirection'         => 0,
-						'limit_response_size' => 65536,
+					Net::http_args(
+						array(
+							'timeout'             => 10,
+							'redirection'         => 0,
+							'limit_response_size' => 65536,
+						)
 					)
 				);
 				if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {

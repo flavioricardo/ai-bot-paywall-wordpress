@@ -24,6 +24,7 @@ try {
 		network: 'base-sepolia',
 		facilitator: 'https://facilitator.payai.network',
 		show_brl: true,
+		downloads: true,
 	});
 
 	t.section('Live verification data');

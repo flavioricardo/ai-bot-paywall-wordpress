@@ -76,7 +76,7 @@ export async function startWordPress({ port, php = '8.3', wp = 'latest' }) {
 	const bin = path.join(root, 'node_modules/@wp-playground/cli/wp-playground.js');
 	const child = spawn(
 		process.execPath,
-		[bin, 'server', '--port', String(port), '--php', php, '--wp', wp, '--workers', '2', '--define-bool', 'DISABLE_WP_CRON', 'true', '--mount-dir', path.join(root, 'botfare-ai-bot-paywall'), '/wordpress/wp-content/plugins/botfare-ai-bot-paywall', '--blueprint', blueprintPath, '--verbosity', 'quiet'],
+		[bin, 'server', '--port', String(port), '--php', php, '--wp', wp, '--workers', '2', '--define-bool', 'DISABLE_WP_CRON', 'true', '--define-bool', 'WP_DEBUG', 'true', '--define-bool', 'WP_DEBUG_LOG', 'true', '--define-bool', 'WP_DEBUG_DISPLAY', 'false', '--mount-dir', path.join(root, 'botfare-ai-bot-paywall'), '/wordpress/wp-content/plugins/botfare-ai-bot-paywall', '--mount-dir', path.join(root, 'languages'), '/wordpress/wp-content/languages/plugins', '--blueprint', blueprintPath, '--verbosity', 'quiet'],
 		{ cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] },
 	);
 	let log = '';

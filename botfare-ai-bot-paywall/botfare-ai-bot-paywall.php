@@ -10,7 +10,6 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       botfare-ai-bot-paywall
- * Domain Path:       /languages
  *
  * @package Botfare
  */
@@ -41,8 +40,6 @@ function setup_site(): void {
 	Settings::ensure_defaults();
 	if ( ! wp_next_scheduled( CRON_HOOK ) ) {
 		wp_schedule_event( time() + DAY_IN_SECONDS, 'daily', CRON_HOOK );
-		// Fetch verification data soon, without slowing this request down.
-		wp_schedule_single_event( time() + 10, CRON_HOOK );
 	}
 }
 register_activation_hook( __FILE__, __NAMESPACE__ . '\\activate' );
@@ -54,7 +51,7 @@ function deactivate(): void {
 }
 register_deactivation_hook( __FILE__, __NAMESPACE__ . '\\deactivate' );
 
-/** Daily upkeep: verification data, exchange rate, retention, cache check. */
+/** Daily upkeep: verification data and exchange rate (once the owner allows downloads), retention, cache check. */
 function daily(): void {
 	Identity::refresh_ranges();
 	Identity::refresh_signature_keys();
@@ -63,13 +60,6 @@ function daily(): void {
 	Cache_Compat::run_self_test();
 }
 add_action( CRON_HOOK, __NAMESPACE__ . '\\daily' );
-
-add_action(
-	'init',
-	static function () {
-		load_plugin_textdomain( 'botfare-ai-bot-paywall', false, dirname( plugin_basename( FILE ) ) . '/languages' );
-	}
-);
 
 Gate::init();
 Cache_Compat::init();
