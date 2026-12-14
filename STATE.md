@@ -34,6 +34,6 @@
 
 ## Pendências
 
-- [ ] **Importar a tradução pt_BR**: quando https://translate.wordpress.org/projects/wp-plugins/botfare-ai-bot-paywall/ existir (estava 404 logo após o 1º commit SVN), importar `languages/botfare-ai-bot-paywall-pt_BR.po` em Stable (latest release) → pt_BR. Se a conta não tiver permissão de aprovar, pedir PTE no #polyglots. Sem isso o admin aparece em inglês para pt_BR | [humano] login dele no translate.wordpress.org
+- [ ] **Aprovar a tradução pt_BR**: as 148 strings do plugin estão importadas como Waiting em https://translate.wordpress.org/projects/wp-plugins/botfare-ai-bot-paywall/stable/pt-br/default/ (a conta não aprova). Pedir PTE pt_BR do próprio plugin no blog do Polyglots (https://make.wordpress.org/polyglots/) ou esperar um editor pt_BR aprovar. O pacote de idioma só sai com 90% aprovado; até lá o admin aparece em inglês para pt_BR | [humano] pedido público na conta dele
 - [ ] **Validar num site real**: instalar o zip num site com WP Rocket ou LiteSpeed; rodar Diagnóstico → Testar agora (se falhar, ajustar o padrão em `class-cache-compat.php`); depois pagar centavos com `PAY_TEST_PRIVATE_KEY=... node tools/pay-test.mjs "<URL de teste>"`, carteira própria na Base | [humano] precisa de site, licença e dinheiro
 - [ ] **Incluir o repo na automação de regras base**: dar acesso a `flavioricardo/ai-bot-paywall-wordpress` no PAT do `ROLLOUT_TOKEN` (https://github.com/settings/personal-access-tokens) e só então adicionar a linha em `rollout-projects.txt` do claude-config | [humano] token
