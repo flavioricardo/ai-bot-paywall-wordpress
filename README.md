@@ -30,6 +30,8 @@ npm run test:e2e
 - `npm run build:i18n`: compiles the pt_BR translation in `languages/`. It stays out of the plugin package: WordPress.org serves translations from translate.wordpress.org, and `languages/` is the source for importing them there.
 - `npm run build:zip`: packages committed code into `build/botfare-ai-bot-paywall.zip`.
 
+Release to WordPress.org: bump `Version` and `Stable tag`, merge, run `npm run build:zip`, then check out `https://plugins.svn.wordpress.org/botfare-ai-bot-paywall`, copy the zip contents into `trunk/`, `svn cp trunk tags/<version>` and `svn ci --username flavioricardo` (the SVN password is set in the WordPress.org profile, not the login password).
+
 ### Paying the test URL yourself
 
 ```bash

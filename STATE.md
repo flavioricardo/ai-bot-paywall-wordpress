@@ -9,7 +9,7 @@
 ## Status
 
 - **Fase:** primeira versão (0.1.0) completa e na `main`. Falta validar em site real.
-- **No ar:** repositório público `flavioricardo/ai-bot-paywall-wordpress`. No WordPress.org: slug `botfare-ai-bot-paywall`, em review. 1ª rodada (2026-11-30) corrigida no PR #7, zip reenviado e e-mail respondido no mesmo dia; aguardando a 2ª rodada. O aviso de "offloading" em `class-catalog.php` é falso positivo (listas de IP em JSON) e não deve ser contornado.
+- **No ar:** repositório público `flavioricardo/ai-bot-paywall-wordpress` e https://wordpress.org/plugins/botfare-ai-bot-paywall (0.1.0, aprovado 2026-12-03, SVN r3869046 em 2026-12-14). O aviso de "offloading" em `class-catalog.php` é falso positivo (listas de IP em JSON) e não deve ser contornado.
 
 ## Decisões
 
@@ -34,6 +34,6 @@
 
 ## Pendências
 
-- [ ] **Acompanhar o review do WordPress.org**: responder cada rodada no fio "[WordPress Plugin Directory] Review in Progress: Botfare – AI Bot Paywall" (corrigir, subir zip em https://wordpress.org/plugins/developers/add/ → "Upload updated", responder curto). Depois de aprovado: publicar via SVN e importar `languages/botfare-ai-bot-paywall-pt_BR.po` em https://translate.wordpress.org/projects/wp-plugins/botfare-ai-bot-paywall/ (sem isso o admin aparece em inglês para pt_BR) | [humano] e-mail chega pra ele
+- [ ] **Importar a tradução pt_BR**: quando https://translate.wordpress.org/projects/wp-plugins/botfare-ai-bot-paywall/ existir (estava 404 logo após o 1º commit SVN), importar `languages/botfare-ai-bot-paywall-pt_BR.po` em Stable (latest release) → pt_BR. Se a conta não tiver permissão de aprovar, pedir PTE no #polyglots. Sem isso o admin aparece em inglês para pt_BR | [humano] login dele no translate.wordpress.org
 - [ ] **Validar num site real**: instalar o zip num site com WP Rocket ou LiteSpeed; rodar Diagnóstico → Testar agora (se falhar, ajustar o padrão em `class-cache-compat.php`); depois pagar centavos com `PAY_TEST_PRIVATE_KEY=... node tools/pay-test.mjs "<URL de teste>"`, carteira própria na Base | [humano] precisa de site, licença e dinheiro
 - [ ] **Incluir o repo na automação de regras base**: dar acesso a `flavioricardo/ai-bot-paywall-wordpress` no PAT do `ROLLOUT_TOKEN` (https://github.com/settings/personal-access-tokens) e só então adicionar a linha em `rollout-projects.txt` do claude-config | [humano] token
