@@ -23,7 +23,7 @@ msgid "AI agents acting for a person"
 msgstr "Agentes de IA agindo por uma pessoa"
 
 msgid "AI search crawlers"
-msgstr "Crawlers de busca de IA"
+msgstr "Crawlers de pesquisa de IA"
 
 msgid "AI training crawlers"
 msgstr "Crawlers de treinamento de IA"
@@ -65,7 +65,7 @@ msgid "Bots are reaching Botfare. They can be counted and charged."
 msgstr "Os bots estão chegando ao Botfare. Podem ser contados e cobrados."
 
 msgid "Bots then reach PHP, which uses more server resources on sites with heavy crawling. Search engines stay cached."
-msgstr "Os bots passam a chegar ao PHP, o que usa mais recursos do servidor em sites muito rastreados. Buscadores continuam no cache."
+msgstr "Os bots passam a chegar ao PHP, o que usa mais recursos do servidor em sites muito rastreados. Os mecanismos de pesquisa continuam no cache."
 
 msgid "Change mode"
 msgstr "Mudar modo"
@@ -146,7 +146,7 @@ msgid "Licensing contact"
 msgstr "Contato para licenciamento"
 
 msgid "Link previews"
-msgstr "Prévias de link"
+msgstr "Pré-visualizações de links"
 
 msgid "Mode"
 msgstr "Modo"
@@ -188,7 +188,7 @@ msgid "Base Sepolia (test network)"
 msgstr "Base Sepolia (rede de teste)"
 
 msgid "Your site seems to be behind a proxy or CDN, so Botfare cannot check bot addresses. Fake bots show as Unknown, and fake search engines read for free, until you choose the client IP header. %s"
-msgstr "Seu site parece estar atrás de um proxy ou CDN, então o Botfare não consegue conferir o endereço dos bots. Bots falsos aparecem como Desconhecido, e buscadores falsos leem de graça, até você escolher o cabeçalho de IP do cliente. %s"
+msgstr "Seu site parece estar atrás de um proxy ou CDN, então o Botfare não consegue conferir o endereço dos bots. Bots falsos aparecem como Desconhecido, e mecanismos de pesquisa falsos leem de graça, até você escolher o cabeçalho de IP do cliente. %s"
 
 msgid "Open settings"
 msgstr "Abrir configurações"
@@ -242,7 +242,7 @@ msgid "Proves the entrance works, in any mode. Pay this private URL with any x40
 msgstr "Prova que a entrada funciona, em qualquer modo. Pague esta URL privada com qualquer cliente x402, usando uma carteira sua. Ela cobra o preço padrão e fica registrada à parte do tráfego real."
 
 msgid "Public address that receives USDC directly. Botfare never holds funds. Never paste a private key or seed phrase here."
-msgstr "Endereço público que recebe USDC diretamente. O Botfare nunca guarda dinheiro. Nunca cole aqui uma chave privada ou frase-semente."
+msgstr "Endereço público que recebe USDC diretamente. O Botfare nunca retém dinheiro. Nunca cole aqui uma chave privada ou frase-semente."
 
 msgid "Published IP lists: %1$d bots, updated %2$s"
 msgstr "Listas públicas de IP: %1$d bots, atualizadas em %2$s"
@@ -281,10 +281,10 @@ msgid "Scripts and unknown clients"
 msgstr "Scripts e clientes desconhecidos"
 
 msgid "Search engines"
-msgstr "Buscadores"
+msgstr "Mecanismos de pesquisa"
 
 msgid "Search engines, link previews and site services always pass. Blocking or charging AI search crawlers can remove your site from AI assistants' answers."
-msgstr "Buscadores, prévias de link e serviços do site sempre passam. Bloquear ou cobrar crawlers de busca de IA pode tirar seu site das respostas de assistentes de IA."
+msgstr "Mecanismos de pesquisa, pré-visualizações de links e serviços do site sempre passam. Bloquear ou cobrar crawlers de pesquisa de IA pode tirar seu site das respostas de assistentes de IA."
 
 msgid "Send known bots past the page cache (WP Rocket and LiteSpeed Cache) so they can be counted and charged."
 msgstr "Fazer bots conhecidos passarem por fora do cache de página (WP Rocket e LiteSpeed Cache) para serem contados e cobrados."
@@ -308,10 +308,10 @@ msgid "Site services"
 msgstr "Serviços do site"
 
 msgid "Some invalid prices were cleared. Those rules now use the default price."
-msgstr "Alguns preços inválidos foram apagados. Essas regras agora usam o preço padrão."
+msgstr "Alguns preços inválidos foram limpos. Essas regras agora usam o preço padrão."
 
 msgid "Status"
-msgstr "Situação"
+msgstr "Status"
 
 msgid "Still in Monitor mode: Active mode needs a valid wallet, the confirmation checkbox and a choice for the client IP header."
 msgstr "Continua em modo Monitor: o modo Ativo exige carteira válida, a caixa de confirmação e uma escolha para o cabeçalho de IP do cliente."
@@ -347,7 +347,7 @@ msgid "The major AI crawlers do not pay per page yet. Each charge stays on recor
 msgstr "Os grandes crawlers de IA ainda não pagam por página. Cada cobrança fica registrada para quando pagarem. O Botfare não promete renda com bots."
 
 msgid "The test could not reach this site from the server. Some hosts block these loopback requests, so this says nothing about your cache."
-msgstr "O teste não conseguiu acessar o site a partir do servidor. Algumas hospedagens bloqueiam esse tipo de requisição, então isso não diz nada sobre seu cache."
+msgstr "Não foi possível acessar o site a partir do servidor durante o teste. Algumas hospedagens bloqueiam essas solicitações de loopback, então isso não diz nada sobre seu cache."
 
 msgid "These content rules were not understood and are being ignored: %s"
 msgstr "Estas regras de conteúdo não foram entendidas e estão sendo ignoradas: %s"
@@ -398,7 +398,7 @@ msgid "Would receive a 402"
 msgstr "Receberiam 402"
 
 msgid "You are not allowed to do this."
-msgstr "Você não tem permissão para fazer isso."
+msgstr "Sem permissão para fazer isso."
 
 msgid "Your wallet"
 msgstr "Sua carteira"
@@ -425,16 +425,16 @@ msgid "value of charged visits"
 msgstr "valor das visitas cobradas"
 
 msgid "Downloads"
-msgstr "Downloads"
+msgstr "Baixar dados"
 
 msgid "Download public verification data once a day: crawler IP lists and Web Bot Auth keys from OpenAI and Perplexity, and the PTAX rate from Banco Central when reais are used."
-msgstr "Baixar dados públicos de verificação uma vez por dia: listas de IP de robôs e chaves Web Bot Auth da OpenAI e da Perplexity, e a cotação PTAX do Banco Central quando houver valores em reais."
+msgstr "Baixar dados públicos de verificação uma vez por dia: listas de IP de crawlers e chaves Web Bot Auth da OpenAI e da Perplexity, e a cotação PTAX do Banco Central quando houver valores em reais."
 
 msgid "Off until you allow it. Without these files, bots that publish IP lists or signing keys cannot be verified, and prices in reais are not charged."
-msgstr "Desligado até você autorizar. Sem esses arquivos, robôs que publicam listas de IP ou chaves de assinatura não podem ser verificados, e preços em reais não são cobrados."
+msgstr "Desativado até você autorizar. Sem esses arquivos, bots que publicam listas de IP ou chaves de assinatura não podem ser verificados, e preços em reais não são cobrados."
 
 msgid "Downloads are off: Botfare fetches no lists, keys or rates until you allow it."
-msgstr "Downloads desligados: o Botfare não baixa listas, chaves nem cotações até você autorizar."
+msgstr "Baixar dados está desativado: o Botfare não coleta listas, chaves nem cotações até você autorizar."
 
 msgid "Allow downloads and update now"
-msgstr "Autorizar downloads e atualizar agora"
+msgstr "Autorizar a baixar dados e atualizar agora"
